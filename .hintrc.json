@@ -1,0 +1,6 @@
+{
+  "extends": ["accessibility", "html"],
+  "connector": {
+    "name": "local"
+  }
+}

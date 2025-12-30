@@ -1,0 +1,28 @@
+{
+  "name": "neeo-protocol-website",
+  "version": "1.0.0",
+  "description": "NEØ Protocol Website - neoprotocol.space",
+  "scripts": {
+    "unminify": "./unminify-html.sh",
+    "reminify": "./reminify-html.sh",
+    "verify": "./verify-html.sh",
+    "format": "prettier --write \"**/*.html\" --ignore-path .gitignore",
+    "hint": "htmlhint \"**/*.html\" --config .htmlhintrc",
+    "lint": "htmlhint \"**/*.html\" --config .htmlhintrc || true"
+  },
+  "devDependencies": {
+    "htmlhint": "^1.8.0",
+    "prettier": "^3.0.0"
+  },
+  "author": "MELLØ",
+  "license": "MIT",
+  "protocol": "NEØ",
+  "domain": "neoprotocol.space",
+  "dependencies": {
+    "neeo-driver-osx-volume": "^1.1.1"
+  },
+  "overrides": {
+    "node-fetch": "2.6.7",
+    "follow-redirects": "^1.15.11"
+  }
+}

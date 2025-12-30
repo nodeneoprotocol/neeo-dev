@@ -1,0 +1,91 @@
+# NEØ Protocol - Configuração Netlify
+# neoprotocol.space
+
+[build]
+  # Comando de build (opcional - verifica integridade antes do deploy)
+  # Para site estático puro, pode ser removido ou deixado como verificação
+  command = "make verify || true"
+  
+  # Diretório de publicação (raiz do projeto - arquivos HTML estáticos)
+  publish = "."
+  
+  # Funções (nenhuma para site estático)
+  functions = ""
+
+[build.environment]
+  # Versão do Node.js (requerido mesmo para site estático)
+  NODE_VERSION = "20"
+  
+  # Variáveis de ambiente (se necessário)
+  # NODE_ENV = "production"
+
+# Headers de segurança (aplicados a todos os arquivos)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Segurança
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Headers específicos para HTML (não cachear para permitir atualizações)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Headers para arquivos de fonte (Next.js fonts)
+[[headers]]
+  for = "/_next/static/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headers para JavaScript e CSS
+[[headers]]
+  for = "/_next/static/chunks/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headers para imagens e outros assets
+[[headers]]
+  for = "/*.{jpg,jpeg,png,gif,webp,svg,ico,woff,woff2,ttf,eot}"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Redirecionamentos (se necessário)
+# [[redirects]]
+#   from = "/old-path"
+#   to = "/new-path"
+#   status = 301
+
+# Redirecionamento para HTTPS (já é automático no Netlify, mas pode ser explícito)
+[[redirects]]
+  from = "http://neoprotocol.space/*"
+  to = "https://neoprotocol.space/:splat"
+  status = 301
+  force = true
+
+# Configurações de contexto (desenvolvimento, staging, produção)
+[context.production.environment]
+  NODE_ENV = "production"
+
+[context.deploy-preview.environment]
+  NODE_ENV = "development"
+
+[context.branch-deploy.environment]
+  NODE_ENV = "development"
+
+# Plugins do Netlify (opcional)
+# [[plugins]]
+#   package = "@netlify/plugin-nextjs"
+
+# Configuração de formulários (se necessário)
+# [forms]
+#   settings = { }
+
+# Configuração de funções serverless (se necessário no futuro)
+# [functions]
+#   directory = "netlify/functions"
+

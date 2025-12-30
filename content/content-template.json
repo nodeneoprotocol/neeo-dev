@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Template de conteúdo — Página pessoal do MELLØ",
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-01-27",
+    "instructions": "Respeite os limites de caracteres para manter a integridade visual."
+  },
+  "client": {
+    "name": "MELLØ",
+    "operatorId": "OPERATOR_ID: MB-001",
+    "timezone": "UTC-03:00",
+    "year": "2025"
+  },
+  "header": {
+    "logo": {
+      "text": "MELLØ",
+      "highlightedLetter": "Ø"
+    },
+    "navigation": {
+      "items": [
+        { "id": "01", "label": "COMMAND", "href": "/#command" },
+        { "id": "02", "label": "ARCHIVE", "href": "/projects" },
+        { "id": "03", "label": "INTEL", "href": "/blog" },
+        { "id": "04", "label": "CHANNEL", "href": "/#channel" }
+      ]
+    }
+  },
+  "hero": {
+    "section": {
+      "id": "command",
+      "operatorId": { "text": "OPERATOR_ID: MB-001" },
+      "name": {
+        "firstLine": "MELLØ",
+        "secondLine": "NODE"
+      },
+      "tag": {
+        "text": "AI SYSTEMS OPERATOR"
+      },
+      "description": {
+        "text": "Operador fullstack em IA e sistemas distribuídos. Arquitetura segura, automação prática e execução orientada a dados."
+      },
+      "cta": {
+        "primary": { "text": "Initiate Contact", "href": "#channel" },
+        "secondary": { "text": "View Archive", "href": "/projects" }
+      },
+      "stats": [
+        { "value": "5+", "label": "SYSTEMS" },
+        { "value": "3", "label": "DOMAINS" },
+        { "value": "∞", "label": "EXECUTION" }
+      ],
+      "scrollIndicator": { "text": "Scroll" }
+    }
+  },
+  "projectsPage": {
+    "badge": { "text": "ARCHIVE // ALL_SYSTEMS" },
+    "title": {
+      "firstLine": "System",
+      "secondLine": "Archive"
+    },
+    "description": {
+      "text": "Complete index of active systems, experimental architectures, and personal infrastructure projects."
+    },
+    "metrics": {
+      "title": "Archive Metrics",
+      "status": "ONLINE",
+      "items": [
+        { "value": "3", "label": "Total" },
+        { "value": "3", "label": "Live" },
+        { "value": "3", "label": "Systems" }
+      ]
+    }
+  },
+  "blogPage": {
+    "badge": { "text": "INTEL // TRANSMISSIONS" },
+    "title": {
+      "firstLine": "Intel",
+      "secondLine": "Feed"
+    },
+    "description": {
+      "text": "Technical notes, architectural reasoning, AI experiments, and operational insights."
+    }
+  },
+  "contact": {
+    "section": {
+      "id": "channel",
+      "badge": { "text": "SECTION_04 // DIRECT_CHANNEL" },
+      "title": { "text": "Initiate Contact" },
+      "description": {
+        "text": "Direct channel for collaboration, architecture design, and complex problem solving."
+      },
+      "form": {
+        "fields": {
+          "name": { "label": "Name", "placeholder": "Your identifier" },
+          "email": { "label": "Email", "placeholder": "your@email.com" },
+          "message": { "label": "Message", "placeholder": "Describe context and objective..." },
+          "submit": { "text": "Transmit" }
+        }
+      }
+    }
+  },
+  "footer": {
+    "copyright": {
+      "text": "© 2025 MELLØ. Independent systems in operation."
+    },
+    "links": [
+      { "text": "GitHub", "href": "https://github.com/neomello" },
+      { "text": "LinkedIn", "href": "https://www.linkedin.com/in/mello-neo/" },
+      { "text": "Email", "href": "mailto:neo@neoprotocol.space" }
+    ]
+  }
+}
